@@ -19,13 +19,13 @@
   --measure: 40rem;
 }
 
-@media (prefers-color-scheme: dark) {
+@media (prefers-color-scheme: light) {
   :root:not([data-theme="light"]) {
     --bg: #111111;
-    --fg: #f1ece0;
+    --fg: #fbfbfa;
     --muted: #a3a3a3;
     --faint: #f8f4ea1f;
-    --accent: #e98a55;
+    --accent: #040404;
     --code-bg: #1c1c1c;
     --avatar-ring: #333333;
     --ink-soft: #dcdcdc;
