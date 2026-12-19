@@ -4,7 +4,8 @@ description: "Speeding up attention with grouped-query attention, FlashAttention
 permalink: /blog/grokking-inference-optimizing-attention/
 series: "Grokking Inference"
 part: 4
-hide_date: true
+date: 2026-09-20
+hide_date: false
 tags: [grokking-inference, llm-inference, attention]
 ---
 

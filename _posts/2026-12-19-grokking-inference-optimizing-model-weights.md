@@ -4,7 +4,8 @@ description: "Shrinking models with AWQ quantization, pruning, distillation, and
 permalink: /blog/grokking-inference-optimizing-model-weights/
 series: "Grokking Inference"
 part: 3
-hide_date: true
+date: 2026-10-12
+hide_date: false
 tags: [grokking-inference, llm-inference, quantization]
 ---
 
