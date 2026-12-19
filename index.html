@@ -9,22 +9,20 @@ title: Home
     {%- endif %}
     <div>
       <p class="eyebrow">ML Systems · LLM Inference</p>
-      <h1>Hi, I'm <em>{{ site.author | split: " " | first }}</em>.</h1>
+      <h1>Hi, I'm {{ site.author | split: " " | first }}.</h1>
       <p class="lede">{{ site.tagline }}</p>
     </div>
   </div>
   <div class="prose">
     <p>
-      I build the systems that take large models from research checkpoints to fast,
-      reliable production workloads—from custom CUDA kernels, TensorRT engines, and
-      vLLM serving to multi-GPU training pipelines and autonomous-driving perception.
-      I'm currently doubling down on LLM inference performance and distributed serving.
+      My background spans autonomous-driving perception and multi-GPU training
+      pipelines, extending into large models, fine-tuning, and inference—working
+      with custom CUDA kernels, TensorRT engines, and vLLM serving to move models
+      from research checkpoints into fast, reliable production workloads.
     </p>
     <p>
-      Next up on the <a href="{{ '/blog/' | relative_url }}">blog</a> is
-      <strong>Grokking Inference</strong>—a deep-dive series unpacking how modern
-      LLM serving actually works, starting with prefill vs. decode, memory-bandwidth
-      bottlenecks, and parallelism strategies.
+      I'm currently diving deep into inference, building up my knowledge base,
+      and documenting the journey on the <a href="{{ '/blog/' | relative_url }}">blog</a>.
     </p>
   </div>
   <ul class="intro-links">
