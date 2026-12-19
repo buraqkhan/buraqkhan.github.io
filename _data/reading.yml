@@ -7,6 +7,14 @@
   status: reading
   url: https://dataintensive.net/
 
+- title: "Programming Massively Parallel Processors: A Hands-on Approach"
+  author: David Kirk & Wen-mei Hwu
+  status: reading
+
+- title: Inference Engineering
+  author: Philip Kiely
+  status: reading
+
 - title: The Pragmatic Programmer
   author: David Thomas & Andrew Hunt
   status: finished
