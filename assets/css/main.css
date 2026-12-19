@@ -149,6 +149,7 @@ h1, h2, h3, h4 {
 }
 h1 { font-size: 2.75rem; line-height: 1.02; margin: 0 0 .6rem; }
 h1 em { font-style: italic; color: var(--accent); }
+.accent { color: var(--accent); }
 
 .page-header { margin-bottom: 2.5rem; }
 .lede { font-size: 1.0625rem; color: var(--muted); margin: .25rem 0 0; }
