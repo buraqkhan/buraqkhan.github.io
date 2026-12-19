@@ -1,10 +1,19 @@
-{%- comment -%} Usage: {% include post-list.html items=site.posts limit=5 %} {%- endcomment -%}
+{%- comment -%} Usage: {% include post-list.html items=site.posts limit=5 numbered=true %} {%- endcomment -%}
 {%- assign limit = include.limit | default: 1000 -%}
 <ul class="entry-list">
   {%- for item in include.items limit: limit -%}
   <li>
+    {%- if include.numbered and item.part %}
+    <span class="entry-link">
+      <span class="series-part">{{ item.part | prepend: "0" | slice: -2, 2 }}</span>
+      <a href="{{ item.url | relative_url }}">{{ item.title }}</a>
+    </span>
+    {%- else %}
     <a href="{{ item.url | relative_url }}">{{ item.title }}</a>
+    {%- endif %}
+    {%- unless item.hide_date %}
     <time datetime="{{ item.date | date_to_xmlschema }}">{{ item.date | date: "%b %-d, %Y" }}</time>
+    {%- endunless %}
   </li>
   {%- endfor -%}
 </ul>

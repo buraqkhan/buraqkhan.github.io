@@ -3,7 +3,15 @@ layout: list
 title: Blog
 subtitle: Essays and longer write-ups.
 ---
-{%- assign by_year = site.posts | group_by_exp: "p", "p.date | date: '%Y'" -%}
+{%- assign series_posts = site.posts | where: "series", "Grokking Inference" | sort: "part" -%}
+{%- if series_posts.size > 0 %}
+<section class="year-group" id="grokking-inference">
+  <h2 class="year">Grokking Inference</h2>
+  {% include post-list.html items=series_posts numbered=true %}
+</section>
+{%- endif %}
+{%- assign other_posts = site.posts | where_exp: "p", "p.series != 'Grokking Inference'" -%}
+{%- assign by_year = other_posts | group_by_exp: "p", "p.date | date: '%Y'" -%}
 {%- for year in by_year %}
 <section class="year-group">
   <h2 class="year">{{ year.name }}</h2>
@@ -11,11 +19,14 @@ subtitle: Essays and longer write-ups.
     {%- for post in year.items %}
     <li>
       <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
+      {%- unless post.hide_date %}
       <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %-d" }}</time>
+      {%- endunless %}
     </li>
     {%- endfor %}
   </ul>
 </section>
-{%- else %}
-<p class="muted">Nothing here yet.</p>
 {%- endfor %}
+{%- if series_posts.size == 0 and other_posts.size == 0 %}
+<p class="muted">Nothing here yet.</p>
+{%- endif %}

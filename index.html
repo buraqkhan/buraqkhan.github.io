@@ -30,7 +30,7 @@ title: Home
     {%- if site.linkedin_username != "" %}<li><a href="https://www.linkedin.com/in/{{ site.linkedin_username }}">LinkedIn ↗</a></li>{% endif %}
     <li><a href="{{ '/assets/Buraq_Khan_Resume.pdf' | relative_url }}">Resume ↗</a></li>
     {%- if site.email %}<li><a href="mailto:{{ site.email }}">Email</a></li>{% endif %}
-    <li><a href="{{ '/blog/' | relative_url }}">Grokking Inference →</a></li>
+    <li><a href="{{ '/blog/#grokking-inference' | relative_url }}">Grokking Inference →</a></li>
   </ul>
 </section>
 
@@ -122,10 +122,18 @@ title: Home
   </ul>
 </section>
 
+{%- assign gi_posts = site.posts | where: "series", "Grokking Inference" | sort: "part" -%}
+{%- if gi_posts.size > 0 %}
+<section class="home-section">
+  <h2 class="section-label">Grokking Inference <a class="more" href="{{ '/blog/#grokking-inference' | relative_url }}">All posts →</a></h2>
+  {% include post-list.html items=gi_posts limit=5 numbered=true %}
+</section>
+{%- else %}
 <section class="home-section">
   <h2 class="section-label">Recent writing <a class="more" href="{{ '/blog/' | relative_url }}">All posts →</a></h2>
   {% include post-list.html items=site.posts limit=5 %}
 </section>
+{%- endif %}
 
 {%- assign reading_now = site.data.reading | where: "status", "reading" %}
 {%- if reading_now.size > 0 %}

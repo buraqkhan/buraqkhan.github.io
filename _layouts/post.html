@@ -5,8 +5,10 @@ layout: default
   <header class="page-header">
     <p class="meta">
       <a href="{{ '/blog/' | relative_url }}">Blog</a>
+      {%- unless page.hide_date %}
       <span aria-hidden="true">·</span>
       <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%B %-d, %Y" }}</time>
+      {%- endunless %}
       {%- assign words = content | number_of_words -%}
       <span aria-hidden="true">·</span>
       <span>{{ words | divided_by: 220 | plus: 1 }} min read</span>
@@ -20,7 +22,28 @@ layout: default
   {%- if page.tags.size > 0 %}
   <p class="tags">{% for tag in page.tags %}<span class="tag">{{ tag }}</span>{% endfor %}</p>
   {%- endif %}
-  {%- if page.previous or page.next %}
+  {%- if page.series %}
+    {%- assign series_posts = site.posts | where: "series", page.series | sort: "part" -%}
+    {%- assign prev_post = nil -%}
+    {%- assign next_post = nil -%}
+    {%- assign found_current = false -%}
+    {%- for p in series_posts -%}
+      {%- if found_current and next_post == nil -%}
+        {%- assign next_post = p -%}
+      {%- endif -%}
+      {%- if p.url == page.url -%}
+        {%- assign found_current = true -%}
+      {%- elsif found_current == false -%}
+        {%- assign prev_post = p -%}
+      {%- endif -%}
+    {%- endfor -%}
+    {%- if prev_post or next_post %}
+  <nav class="post-nav">
+    {%- if prev_post %}<a class="prev" href="{{ prev_post.url | relative_url }}"><span>Previous</span>{{ prev_post.title }}</a>{% else %}<span></span>{% endif -%}
+    {%- if next_post %}<a class="next" href="{{ next_post.url | relative_url }}"><span>Next</span>{{ next_post.title }}</a>{% endif -%}
+  </nav>
+    {%- endif %}
+  {%- elsif page.previous or page.next %}
   <nav class="post-nav">
     {%- if page.previous %}<a class="prev" href="{{ page.previous.url | relative_url }}"><span>Older</span>{{ page.previous.title }}</a>{% else %}<span></span>{% endif -%}
     {%- if page.next %}<a class="next" href="{{ page.next.url | relative_url }}"><span>Newer</span>{{ page.next.title }}</a>{% endif -%}
