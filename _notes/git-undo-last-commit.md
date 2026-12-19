@@ -10,7 +10,7 @@ Keep the changes, drop the commit:
 git reset --soft HEAD~1
 ```
 
-Discard the changes too (careful — this is destructive):
+Discard the changes too (careful: this is destructive):
 
 ```bash
 git reset --hard HEAD~1

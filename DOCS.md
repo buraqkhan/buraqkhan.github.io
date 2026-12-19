@@ -1,7 +1,7 @@
-# Portfolio — Technical Documentation
+# Portfolio: Technical Documentation
 
-A minimal, static personal site with three sections — **Blog**, **Reading**, and
-**Notes** — built with [Jekyll](https://jekyllrb.com/) and deployed to
+A minimal, static personal site with three sections: **Blog**, **Reading**, and
+**Notes**, built with [Jekyll](https://jekyllrb.com/) and deployed to
 **GitHub Pages** via GitHub Actions.
 
 - [1. Overview](#1-overview)
@@ -58,7 +58,7 @@ automatically, so the same code works whether the repo is
 ├── _posts/                  # Blog posts:   YYYY-MM-DD-slug.md
 ├── _notes/                  # Notes:        slug.md  (a Jekyll "collection")
 ├── _data/
-│   ├── reading.yml          # Books — edit this to update the Reading page
+│   ├── reading.yml          # Books: edit this to update the Reading page
 │   └── projects.yml         # Projects listed on the home page
 │
 ├── _layouts/

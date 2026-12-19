@@ -1,5 +1,5 @@
 # Shown on the home page. Delete entries or this file to hide the section.
-# url is optional — omit it if there is no public link yet.
+# url is optional; omit it if there is no public link yet.
 - name: MDF-FiLM
   url: https://github.com/buraqkhan/MDF-FiLM
   stack: PyTorch · OpenPCDet · LiDAR
@@ -16,7 +16,7 @@
 
 - name: Hallucination Robustness Benchmark
   stack: Python · Hugging Face · OpenRouter · FastAPI
-  description: Extended an LLM hallucination benchmark with mitigation strategies—chain-of-thought, in-context learning, and system prompting—and ranked performance across major models.
+  description: Extended an LLM hallucination benchmark with mitigation strategies, including chain-of-thought, in-context learning, and system prompting, then ranked performance across major models.
 
 - name: AuxVision
   stack: Python · OpenCV · TensorFlow · Raspberry Pi

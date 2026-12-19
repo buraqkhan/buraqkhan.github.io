@@ -8,17 +8,17 @@ hide_date: true
 tags: [grokking-inference, llm-inference, serving]
 ---
 
-Every time you send a prompt to an LLM, it secretly does two very different jobs back to back. The first job reads your entire prompt at once. The second job writes the answer one word at a time. For years serving engines ran both jobs on the same GPU, back to back, and it worked fine — until it didn't. This post is about why modern serving stacks are pulling these two jobs apart onto separate hardware, and what that buys you.
+Every time you send a prompt to an LLM, it secretly does two very different jobs back to back. The first job reads your entire prompt at once. The second job writes the answer one word at a time. For years serving engines ran both jobs on the same GPU, back to back, and it worked fine until it did not. This post is about why modern serving stacks are pulling these two jobs apart onto separate hardware, and what that buys you.
 
 ## The two phases of inference
 
-**Prefill** is what happens the moment your prompt lands. The model runs a single forward pass over every token of the prompt at once, producing the first output token and, critically, populating the KV cache along the way. Because it chews through many tokens in parallel, prefill is **compute-bound** — it keeps the GPU's matrix-multiply units saturated and scales with raw FLOP throughput.
+**Prefill** is what happens the moment your prompt lands. The model runs a single forward pass over every token of the prompt at once, producing the first output token and, critically, populating the KV cache along the way. Because it chews through many tokens in parallel, prefill is **compute-bound**. It keeps the GPU's matrix-multiply units saturated and scales with raw FLOP throughput.
 
-**Decode** is everything after that. The model emits one token, feeds it back in, emits the next, and repeats — a strictly sequential loop. Each step only has one new token's worth of math to do, but it still has to pull the entire model's weights and the ever-growing KV cache through GPU memory every single step. That makes decode **memory-bandwidth-bound** instead.
+**Decode** is everything after that. The model emits one token, feeds it back in, emits the next, and repeats in a strictly sequential loop. Each step only has one new token's worth of math to do, but it still has to pull the entire model's weights and the ever-growing KV cache through GPU memory every single step. That makes decode **memory-bandwidth-bound** instead.
 
 ## Why the KV cache exists
 
-Without caching, generating token 500 would mean re-attending to all 499 prior tokens from scratch, every step — wasteful and quadratic. The KV cache fixes this by storing each layer's key and value tensors the moment they're computed, so later decode steps just look them up instead of recomputing them. It's the model's short-term memory of the conversation so far, and it's often the single biggest consumer of GPU memory in production serving — bigger than the model weights themselves once contexts and batch sizes grow.
+Without caching, generating token 500 would mean re-attending to all 499 prior tokens from scratch every step. That would be wasteful and quadratic. The KV cache fixes this by storing each layer's key and value tensors the moment they're computed, so later decode steps just look them up instead of recomputing them. It's the model's short-term memory of the conversation so far, and it's often the single biggest consumer of GPU memory in production serving, bigger than the model weights themselves once contexts and batch sizes grow.
 
 ## Why mixing the two phases hurts
 
@@ -59,9 +59,9 @@ Systems like DistServe, Splitwise, and Mooncake converge on the same idea: give 
 </svg>
 </figure>
 
-This buys two things. Decode steps stop being randomly interrupted by someone else's prefill, so TPOT becomes far more predictable. And each pool can now be tuned independently — prefill workers lean into parallelism and big batches, decode workers get sized around memory bandwidth and KV cache capacity — instead of one configuration compromising for both jobs.
+This buys two things. Decode steps stop being randomly interrupted by someone else's prefill, so TPOT becomes far more predictable. Each pool can also be tuned independently. Prefill workers lean into parallelism and big batches, while decode workers are sized around memory bandwidth and KV cache capacity, rather than using one configuration that compromises for both jobs.
 
-The cost is that the KV cache now has to cross the network between the two workers, so disaggregation only pays off when the interconnect (NVLink, InfiniBand) is fast relative to how much cache you're moving. It's also the reason projects like LMCache exist — as a dedicated layer for offloading, transferring, and sharing KV caches across engines.
+The cost is that the KV cache now has to cross the network between the two workers, so disaggregation only pays off when the interconnect (NVLink, InfiniBand) is fast relative to how much cache you're moving. It's also the reason projects like LMCache exist as a dedicated layer for offloading, transferring, and sharing KV caches across engines.
 
 ## The takeaway
 

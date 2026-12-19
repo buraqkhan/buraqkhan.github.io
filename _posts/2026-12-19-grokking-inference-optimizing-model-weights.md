@@ -8,13 +8,13 @@ hide_date: true
 tags: [grokking-inference, llm-inference, quantization]
 ---
 
-Splitting a model across more GPUs is one way to deal with its size. The other, complementary approach is to make the model itself smaller — fewer bits per weight, fewer weights, or fewer parameters altogether. This post covers the three classic ways to shrink a model: quantizing it, pruning it, and distilling it.
+Splitting a model across more GPUs is one way to deal with its size. The other, complementary approach is to make the model itself smaller: fewer bits per weight, fewer weights, or fewer parameters altogether. This post covers the three classic ways to shrink a model: quantizing it, pruning it, and distilling it.
 
 ## Quantization
 
-Model weights are normally stored as 16-bit floats. Quantization maps them down to lower-precision integers — INT8, INT4, sometimes lower — which cuts memory footprint and memory-bandwidth demand roughly in proportion to the bit-width reduction. The catch is that naive rounding degrades quality, because not every weight matters equally.
+Model weights are normally stored as 16-bit floats. Quantization maps them down to lower-precision integers, such as INT8 or INT4. This cuts memory footprint and memory-bandwidth demand roughly in proportion to the bit-width reduction. The catch is that naive rounding degrades quality, because not every weight matters equally.
 
-**AWQ** (Activation-aware Weight Quantization) is one of the more widely adopted answers to this. Its insight is that you shouldn't decide which weights are "salient" (too important to quantize harshly) by looking at the weights themselves — you should look at the *activations* that flow through them. A small fraction of weight channels (often under 1%) correspond to unusually large activation magnitudes, and protecting just those channels with a per-channel scaling factor dramatically reduces quantization error. The result is a model that can run in 3-4 bits with little quality loss, without needing any retraining or backpropagation — which is why it's been folded into vLLM, TensorRT-LLM, and Hugging Face Transformers, among others.
+**AWQ** (Activation-aware Weight Quantization) is one of the more widely adopted answers to this. Its insight is that you shouldn't decide which weights are "salient" (too important to quantize harshly) by looking at the weights themselves. You should look at the *activations* that flow through them. A small fraction of weight channels (often under 1%) correspond to unusually large activation magnitudes, and protecting just those channels with a per-channel scaling factor dramatically reduces quantization error. The result is a model that can run in 3-4 bits with little quality loss, without needing any retraining or backpropagation, which is why it's been folded into vLLM, TensorRT-LLM, and Hugging Face Transformers, among others.
 
 <figure class="diagram" markdown="0">
 <svg viewBox="0 0 640 112" role="img" aria-labelledby="diag-awq-title">
@@ -53,22 +53,22 @@ Model weights are normally stored as 16-bit floats. Quantization maps them down 
 
 ## A quick detour: KV cache efficiency
 
-Alongside quantizing weights, production stacks also need to manage the **KV cache** efficiently — the per-request memory holding past attention keys and values across decode steps. This is where a project like **LMCache** fits in: it's not itself a weight-quantization technique, but a dedicated caching layer that moves KV cache off GPU memory, shares it across requests and even across separate inference engines, and supports the prefill/decode transfer that disaggregated serving depends on. It's worth knowing about alongside quantization because both are aimed at the same underlying constraint — GPU memory is scarce, and every byte you save (whether in the weights or in the cache) buys you a larger batch size.
+Alongside quantizing weights, production stacks also need to manage the **KV cache** efficiently: the per-request memory holding past attention keys and values across decode steps. This is where a project like **LMCache** fits in: it's not itself a weight-quantization technique, but a dedicated caching layer that moves KV cache off GPU memory, shares it across requests and even across separate inference engines, and supports the prefill/decode transfer that disaggregated serving depends on. It's worth knowing about alongside quantization because both are aimed at the same underlying constraint: GPU memory is scarce, and every byte you save (whether in the weights or in the cache) buys you a larger batch size.
 
 ## Pruning
 
 Where quantization makes every weight cheaper, pruning simply removes some weights outright, setting them to zero. There are two flavors:
 
-- **Unstructured pruning** zeroes out individual weights wherever they're least important, judged by magnitude or activation sensitivity. Methods like **SparseGPT** and **Wanda** can remove on the order of 50-60% of weights with minimal accuracy loss — but the resulting sparsity pattern is irregular, so you need specialized sparse kernels to actually turn it into a speedup; otherwise the GPU still multiplies through the zeros.
-- **Structured pruning** removes whole chunks at once — attention heads, layers, or hidden dimensions (as in LLM-Pruner or Sheared LLaMA) — which is less surgical but translates directly into a smaller, denser model that runs faster on ordinary hardware with no special kernels required.
+- **Unstructured pruning** zeroes out individual weights wherever they're least important, judged by magnitude or activation sensitivity. Methods like **SparseGPT** and **Wanda** can remove on the order of 50-60% of weights with minimal accuracy loss. However, the resulting sparsity pattern is irregular, so you need specialized sparse kernels to actually turn it into a speedup; otherwise the GPU still multiplies through the zeros.
+- **Structured pruning** removes whole chunks at once, such as attention heads, layers, or hidden dimensions (as in LLM-Pruner or Sheared LLaMA). This is less surgical but translates directly into a smaller, denser model that runs faster on ordinary hardware with no special kernels required.
 
 ## Distillation
 
-Distillation takes a different tack entirely: instead of editing an existing model's weights, you train a new, smaller "student" model to mimic the behavior of a larger "teacher." The student learns from the teacher's outputs (and sometimes its internal representations), effectively compressing what the teacher learned into a more compact architecture. This is how many of the small, fast models you can run locally today were made — they were never pretrained from scratch at that size; they were distilled down from something bigger.
+Distillation takes a different tack entirely: instead of editing an existing model's weights, you train a new, smaller "student" model to mimic the behavior of a larger "teacher." The student learns from the teacher's outputs (and sometimes its internal representations), effectively compressing what the teacher learned into a more compact architecture. This is how many of the small, fast models you can run locally today were made. They were never pretrained from scratch at that size; they were distilled down from something bigger.
 
 ## Putting them together
 
-These three techniques aren't competitors — they stack. It's common to prune a model, quantize what's left, and distill a smaller model that's then itself quantized. Each technique attacks a different source of cost (bits per weight, number of weights, number of parameters), so combining them compounds the savings.
+These three techniques aren't competitors; they stack. It's common to prune a model, quantize what's left, and distill a smaller model that's then itself quantized. Each technique attacks a different source of cost (bits per weight, number of weights, number of parameters), so combining them compounds the savings.
 
 **Further reading:**
 - Lin et al., *AWQ: Activation-aware Weight Quantization for LLM Compression and Acceleration* (arXiv:2306.00978)

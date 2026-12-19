@@ -1,17 +1,17 @@
 # ---------------------------------------------------------------
-# Site settings — edit these first.
+# Site settings: edit these first.
 # ---------------------------------------------------------------
 title: Buraq Khan
 author: Buraq Khan
 tagline: ML Systems Engineer focused on GPU performance, model serving, and LLM inference.
 description: >-
-  Buraq Khan — ML Systems Engineer working on CUDA, TensorRT, vLLM, and
+  Buraq Khan, an ML Systems Engineer working on CUDA, TensorRT, vLLM, and
   production LLM & perception infrastructure. Writing Grokking Inference.
 email: buraqkhan18@gmail.com
 # Profile photo shown in the header and on the home page.
 # Drop your photo in assets/img/ and point this at it (square, ≥ 256px works best).
 avatar: /assets/img/portfolio_pic.jpeg
-github_username: "buraqkhan"        # e.g. buraqkhan — shown in footer if set
+github_username: "buraqkhan"        # e.g. buraqkhan; shown in footer if set
 linkedin_username: "buraqkhan"      # optional
 twitter_username: ""       # optional
 

@@ -1,7 +1,7 @@
 ---
 layout: list
 title: Notes
-subtitle: Short, evolving notes — snippets, ideas, and things worth remembering.
+subtitle: Short, evolving notes: snippets, ideas, and things worth remembering.
 ---
 {%- assign notes = site.notes | sort: "date" | reverse -%}
 {%- assign topics = notes | map: "topic" | compact | uniq | sort -%}

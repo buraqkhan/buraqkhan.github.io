@@ -12,9 +12,9 @@ Attention is the mechanism that makes transformers work, and it's also the singl
 
 ## The math: from MHA to GQA
 
-**Multi-Head Attention (MHA)** is the original design: every attention head gets its own query, key, and value projections. This gives maximum expressiveness, but it also means the KV cache has to store a full set of keys and values *per head*, which gets expensive fast as context length and batch size grow — because decode is memory-bandwidth-bound, a bigger KV cache directly slows down generation.
+**Multi-Head Attention (MHA)** is the original design: every attention head gets its own query, key, and value projections. This gives maximum expressiveness, but it also means the KV cache has to store a full set of keys and values *per head*, which gets expensive fast as context length and batch size grow because decode is memory-bandwidth-bound. A bigger KV cache directly slows down generation.
 
-**Grouped-Query Attention (GQA)** keeps the full set of query heads but shares key/value projections across groups of them. If you have 32 query heads split into 8 groups, each group of 4 query heads reads from just one shared key/value head — cutting the KV cache (and the memory traffic to read it) by 4x in this example, while every query head still computes its own attention weights. GQA sits deliberately between two extremes: MHA (one KV head per query head) and Multi-Query Attention, or MQA (a single KV head shared by *all* query heads, the most aggressive and most lossy option). Models like Llama 3 and Qwen3 use GQA precisely because it recovers most of MQA's speed with much less of its quality cost.
+**Grouped-Query Attention (GQA)** keeps the full set of query heads but shares key/value projections across groups of them. If you have 32 query heads split into 8 groups, each group of 4 query heads reads from just one shared key/value head, cutting the KV cache (and the memory traffic to read it) by 4x in this example, while every query head still computes its own attention weights. GQA sits deliberately between two extremes: MHA (one KV head per query head) and Multi-Query Attention, or MQA (a single KV head shared by *all* query heads, the most aggressive and most lossy option). Models like Llama 3 and Qwen3 use GQA precisely because it recovers most of MQA's speed with much less of its quality cost.
 
 <figure class="diagram" markdown="0">
 <svg viewBox="0 0 640 206" role="img" aria-labelledby="diag-gqa-title">
@@ -64,11 +64,11 @@ Attention is the mechanism that makes transformers work, and it's also the singl
 
 ## The systems: FlashAttention and PagedAttention
 
-These two don't change what attention computes — they change how it's executed and stored, for a pure speed and memory win.
+These two don't change what attention computes. They change how it is executed and stored, which delivers a pure speed and memory win.
 
-**FlashAttention** targets the *compute* step. The naive way to compute attention builds the full N×N score matrix in GPU high-bandwidth memory (HBM), which is slow to write and read back for large N. FlashAttention instead tiles the computation — processing blocks of queries and keys at a time, keeping intermediate results in the GPU's much faster on-chip SRAM, and never materializing the full matrix in HBM at all. It produces mathematically identical output to standard attention, just with far fewer memory round-trips, which is why it delivers large, exact speedups rather than an approximation.
+**FlashAttention** targets the *compute* step. The naive way to compute attention builds the full N×N score matrix in GPU high-bandwidth memory (HBM), which is slow to write and read back for large N. FlashAttention instead tiles the computation, processing blocks of queries and keys at a time, keeping intermediate results in the GPU's much faster on-chip SRAM, and never materializing the full matrix in HBM at all. It produces mathematically identical output to standard attention, just with far fewer memory round-trips, which is why it delivers large, exact speedups rather than an approximation.
 
-**PagedAttention** targets the *storage* step — specifically the KV cache. Traditional serving pre-allocates one contiguous memory block per request, sized for the worst case, which wastes a lot of memory to fragmentation since most requests don't use their full allocation. PagedAttention borrows the idea of OS virtual memory paging: it carves the KV cache into fixed-size blocks that don't need to be contiguous in memory, and tracks which blocks belong to which request with a block table — the same way an operating system maps virtual pages to physical ones. This is the core idea behind vLLM, and it's what lets serving engines pack far more concurrent requests into the same GPU memory.
+**PagedAttention** targets the *storage* step, specifically the KV cache. Traditional serving pre-allocates one contiguous memory block per request, sized for the worst case, which wastes a lot of memory to fragmentation since most requests don't use their full allocation. PagedAttention borrows the idea of OS virtual memory paging: it carves the KV cache into fixed-size blocks that don't need to be contiguous in memory, and tracks which blocks belong to which request with a block table, just as an operating system maps virtual pages to physical ones. This is the core idea behind vLLM, and it's what lets serving engines pack far more concurrent requests into the same GPU memory.
 
 <figure class="diagram" markdown="0">
 <svg viewBox="0 0 640 186" role="img" aria-labelledby="diag-paged-title">
@@ -128,7 +128,7 @@ These two don't change what attention computes — they change how it's executed
 
 ## Why both matter together
 
-A model with GQA still benefits from FlashAttention's fused kernels, and a serving engine using PagedAttention still needs an attention kernel that can efficiently read from its non-contiguous blocks — which is exactly why later FlashAttention versions had to be adapted to work with paged memory layouts. The math-side and systems-side optimizations aren't competing; they're stacked on top of each other in every serious serving engine today.
+A model with GQA still benefits from FlashAttention's fused kernels, and a serving engine using PagedAttention still needs an attention kernel that can efficiently read from its non-contiguous blocks. That is exactly why later FlashAttention versions had to be adapted to work with paged memory layouts. The math-side and systems-side optimizations aren't competing; they're stacked on top of each other in every serious serving engine today.
 
 **Further reading:**
 - Ainslie et al., *GQA: Training Generalized Multi-Query Transformer Models from Multi-Head Checkpoints* (arXiv:2305.13245)

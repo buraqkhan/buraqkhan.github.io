@@ -8,27 +8,27 @@ hide_date: true
 tags: [grokking-inference, llm-inference, parallelism]
 ---
 
-A frontier model today can have hundreds of billions of parameters. No single GPU can hold that, let alone run it fast. So before a model ever answers a prompt, someone has had to decide how to carve it — and the data flowing through it — across a rack of GPUs. There isn't one way to do this; there are five, and real systems usually combine several at once.
+A frontier model today can have hundreds of billions of parameters. No single GPU can hold that, let alone run it fast. So before a model ever answers a prompt, someone has had to decide how to carve it and the data flowing through it across a rack of GPUs. There isn't one way to do this; there are five, and real systems usually combine several at once.
 
 ## Data Parallelism (DP)
 
-The simplest idea: copy the entire model onto every GPU, and give each copy a different slice of the batch to work on. Each replica computes independently and results (gradients during training, or just outputs during serving multiple replicas) are combined or kept separate. DP scales throughput almost linearly with GPU count, but it doesn't help at all if the model itself is too big to fit on one GPU in the first place — every replica still needs the full model in memory.
+The simplest idea: copy the entire model onto every GPU, and give each copy a different slice of the batch to work on. Each replica computes independently and results (gradients during training, or just outputs during serving multiple replicas) are combined or kept separate. DP scales throughput almost linearly with GPU count, but it doesn't help at all if the model itself is too big to fit on one GPU in the first place; every replica still needs the full model in memory.
 
 ## Tensor Parallelism (TP)
 
-When a single layer is too big, TP slices the weight matrices of that layer across GPUs, so each device computes a piece of the same matrix multiply and they combine results via collective communication (typically an all-reduce). This is **intra-layer** splitting — "horizontal" cuts through one operation. It's extremely effective but chatty: because GPUs must sync after nearly every layer, TP is usually kept within a single node, over fast links like NVLink, rather than stretched across a network.
+When a single layer is too big, TP slices the weight matrices of that layer across GPUs, so each device computes a piece of the same matrix multiply and they combine results via collective communication (typically an all-reduce). This is **intra-layer** splitting, or "horizontal" cuts through one operation. It's extremely effective but chatty: because GPUs must sync after nearly every layer, TP is usually kept within a single node, over fast links like NVLink, rather than stretched across a network.
 
 ## Pipeline Parallelism (PP)
 
-PP takes the opposite cut: instead of splitting one layer, it assigns *whole consecutive layers* to different GPUs, like stations on an assembly line. A batch is chopped into micro-batches that flow through the stages so no GPU sits fully idle while waiting on another. The trade-off is the "pipeline bubble" — the startup and drain time where early or late stages have nothing to do — which schedulers try to minimize with tricks like interleaved 1F1B scheduling.
+PP takes the opposite cut: instead of splitting one layer, it assigns *whole consecutive layers* to different GPUs, like stations on an assembly line. A batch is chopped into micro-batches that flow through the stages so no GPU sits fully idle while waiting on another. The trade-off is the "pipeline bubble": the startup and drain time where early or late stages have nothing to do. Schedulers try to minimize it with tricks like interleaved 1F1B scheduling.
 
 ## Sequence Parallelism (SP)
 
-TP leaves certain operations — layer norm, dropout — replicated on every GPU because they're cheap to compute but expensive to store activations for. Sequence parallelism shards exactly those operations along the sequence-length dimension instead, so each GPU only holds activations for its slice of the sequence. It's usually paired with TP rather than used alone, trading a bit more communication for a meaningful cut in activation memory — which matters a lot for long-context models.
+TP leaves certain operations, such as layer norm and dropout, replicated on every GPU because they're cheap to compute but expensive to store activations for. Sequence parallelism shards exactly those operations along the sequence-length dimension instead, so each GPU only holds activations for its slice of the sequence. It's usually paired with TP rather than used alone, trading a bit more communication for a meaningful cut in activation memory, which matters a lot for long-context models.
 
 ## Expert Parallelism (EP)
 
-EP is specific to Mixture-of-Experts (MoE) models, where each layer contains many "expert" sub-networks but only routes each token to a handful of them. EP spreads the experts themselves across GPUs, and a router decides, per token, which GPU(s) it needs to visit. This keeps memory and compute proportional to the *active* experts rather than all of them — but it introduces routing and load-balancing overhead, since some experts can get more traffic than others.
+EP is specific to Mixture-of-Experts (MoE) models, where each layer contains many "expert" sub-networks but only routes each token to a handful of them. EP spreads the experts themselves across GPUs, and a router decides, per token, which GPU(s) it needs to visit. This keeps memory and compute proportional to the *active* experts rather than all of them; however, it introduces routing and load-balancing overhead, since some experts can get more traffic than others.
 
 <figure class="diagram" markdown="0">
 <svg viewBox="0 0 640 258" role="img" aria-labelledby="diag-par-title">
@@ -67,7 +67,7 @@ EP is specific to Mixture-of-Experts (MoE) models, where each layer contains man
 
 ## Why you rarely pick just one
 
-None of these are mutually exclusive — large deployments stack them. A typical trillion-parameter MoE setup might use TP within a node, PP across nodes, DP to scale out replicas, and EP to spread experts, all at the same time. The art of large-scale serving and training is mostly in choosing the right combination and sizes for each axis given your hardware's compute, memory, and network bandwidth.
+None of these are mutually exclusive; large deployments stack them. A typical trillion-parameter MoE setup might use TP within a node, PP across nodes, DP to scale out replicas, and EP to spread experts, all at the same time. The art of large-scale serving and training is mostly in choosing the right combination and sizes for each axis given your hardware's compute, memory, and network bandwidth.
 
 **Further reading:**
 - Shoeybi et al., *Megatron-LM: Training Multi-Billion Parameter Language Models Using Model Parallelism*
