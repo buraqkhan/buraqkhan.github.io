@@ -4,7 +4,7 @@ description: "Tying the stack together with continuous batching, speculative dec
 permalink: /blog/grokking-inference-model-serving/
 series: "Grokking Inference"
 part: 5
-date: 2026-10-09
+date: 2026-11-19
 hide_date: false
 tags: [grokking-inference, llm-inference, compilers]
 ---
