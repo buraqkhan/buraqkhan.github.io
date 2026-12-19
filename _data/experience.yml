@@ -1,0 +1,20 @@
+# Shown on the home page.
+- role: ML Research Scientist
+  org: Autonomous Driving Lab, University of Tartu
+  location: Tartu, Estonia
+  dates: Aug 2025 – Oct 2026
+  highlights:
+    - Wrote custom <strong>CUDA kernels</strong> and deployed <strong>TensorRT</strong> pipelines on A100 GPUs to parallelize large models and cut inference latency.
+    - Prototyped <strong>vLLM</strong> serving for vision-language and large language models, bridging perception research with production-style inference infrastructure.
+    - Trained multi-GPU models on an A100 HPC cluster (<strong>PyTorch</strong>, <strong>Slurm</strong>) and profiled bottlenecks with <strong>NVIDIA Nsight</strong>; applied distillation and quantization to meet strict runtime budgets.
+    - Introduced FiLM conditioning for 3D LiDAR detection backbones, improving cross-dataset generalization by <strong>25%+ mAP</strong> over baseline.
+
+- role: Senior Machine Learning Engineer
+  org: AAI Innovations GmbH
+  location: Islamabad, Pakistan
+  dates: Jul 2022 – Jun 2025
+  highlights:
+    - Built perception and HiL/SiL evaluation systems for autonomous-driving programs with <strong>AUDI AG</strong> and <strong>CARIAD</strong>, helping lift module accuracy from <strong>80% to 95%</strong>.
+    - Engineered camera-based auto-labeling pipelines (YOLO, Faster R-CNN, ViTs, Autoencoders), cutting manual annotation cost by <strong>50%+</strong> across thousands of hours of video, backed by C++/Python ETL.
+    - Led <strong>CORA</strong>, an LLM legal-workflow system using FastAPI, ChromaDB RAG over EUR-Lex, LangGraph ReAct agents, and LLM-as-a-judge / A/B evaluation.
+    - Applied <strong>LoRA/PEFT</strong> fine-tuning and quantization for low-latency open-source LLM inference; automated deployments with Docker, Jenkins CI/CD, and AWS <strong>Kubernetes (EKS)</strong>.

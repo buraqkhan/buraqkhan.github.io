@@ -1,4 +1,23 @@
 # Shown on the home page. Delete entries or this file to hide the section.
-- name: This website
-  url: https://github.com/
-  description: A minimal static site built with Jekyll and deployed on GitHub Pages.
+# url is optional — omit it if there is no public link yet.
+- name: MDF-FiLM
+  url: https://github.com/buraqkhan/MDF-FiLM
+  stack: PyTorch · OpenPCDet · LiDAR
+  description: FiLM-conditioned CenterPoint backbone for multi-domain fusion across heterogeneous 3D LiDAR datasets, injecting metadata into forward and backward passes to improve cross-dataset generalization.
+
+- name: cuda-lib
+  url: https://github.com/buraqkhan/cuda-lib
+  stack: CUDA · C++ · GPU
+  description: Custom CUDA kernels and GPU primitives focused on model parallelization and low-latency inference.
+
+- name: Vision-Language Model for Object Counting
+  stack: PyTorch · Hugging Face · LoRA
+  description: Parameter-efficient LoRA fine-tuning of PaliGemma for object-counting tasks using synthetically labeled training data to sharply reduce manual annotation effort.
+
+- name: Hallucination Robustness Benchmark
+  stack: Python · Hugging Face · OpenRouter · FastAPI
+  description: Extended an LLM hallucination benchmark with mitigation strategies—chain-of-thought, in-context learning, and system prompting—and ranked performance across major models.
+
+- name: AuxVision
+  stack: Python · OpenCV · TensorFlow · Raspberry Pi
+  description: Low-cost wearable navigation aid for visually impaired users combining stereo vision, ultrasonic sensing, and on-device EfficientNet inference for real-time audio and haptic feedback.

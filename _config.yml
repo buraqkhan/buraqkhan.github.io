@@ -3,15 +3,16 @@
 # ---------------------------------------------------------------
 title: Buraq Khan
 author: Buraq Khan
-tagline: Software engineer. Writing about code, systems, and books.
+tagline: ML Systems Engineer focused on GPU performance, model serving, and LLM inference.
 description: >-
-  Personal site of Buraq Khan — blog, reading list, and notes.
+  Buraq Khan — ML Systems Engineer working on CUDA, TensorRT, vLLM, and
+  production LLM & perception infrastructure. Writing Grokking Inference.
 email: buraqkhan18@gmail.com
 # Profile photo shown in the header and on the home page.
 # Drop your photo in assets/img/ and point this at it (square, ≥ 256px works best).
-avatar: /assets/img/avatar.svg
+avatar: /assets/img/portfolio_pic.jpeg
 github_username: "buraqkhan"        # e.g. buraqkhan — shown in footer if set
-linkedin_username: ""      # optional
+linkedin_username: "buraqkhan"      # optional
 twitter_username: ""       # optional
 
 # url is your GitHub Pages origin. baseurl is set automatically by the
