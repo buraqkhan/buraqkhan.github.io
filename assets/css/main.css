@@ -2,46 +2,21 @@
    Tokens
    ------------------------------------------------------------ */
 :root {
-  --bg: #fcfaf4;          /* cream */
-  --fg: #111111;          /* ink */
-  --muted: #6b6b6b;
-  --faint: #1111111f;
-  --accent: #c4521e;      /* ember */
-  --code-bg: #f3efe3;
+  --bg: #ffffff;
+  --fg: #000000;
+  --muted: #000000;
+  --faint: #0000001f;
+  --accent: #000000;      /* ember */
+  --code-bg: #ffffff;
   --avatar-ring: #e4e2dc;
-  --ink-soft: #2b2b2b;
-  --glow: rgba(217, 106, 44, 0.07);
+  --ink-soft: #000000;
+  --glow: transparent;
 
   --display: "Fraunces", ui-serif, Georgia, serif;
   --sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 
   --measure: 40rem;
-}
-
-@media (prefers-color-scheme: light) {
-  :root:not([data-theme="light"]) {
-    --bg: #111111;
-    --fg: #fbfbfa;
-    --muted: #a3a3a3;
-    --faint: #f8f4ea1f;
-    --accent: #040404;
-    --code-bg: #1c1c1c;
-    --avatar-ring: #333333;
-    --ink-soft: #dcdcdc;
-    --glow: rgba(233, 138, 85, 0.08);
-  }
-}
-:root[data-theme="dark"] {
-  --bg: #111111;
-  --fg: #f1ece0;
-  --muted: #a3a3a3;
-  --faint: #f8f4ea1f;
-  --accent: #e98a55;
-  --code-bg: #1c1c1c;
-  --avatar-ring: #333333;
-  --ink-soft: #dcdcdc;
-  --glow: rgba(233, 138, 85, 0.08);
 }
 
 /* ------------------------------------------------------------
@@ -122,12 +97,6 @@ main { flex: 1; }
 }
 .theme-toggle:hover { color: var(--fg); background: var(--faint); }
 .icon-moon { display: none; }
-:root[data-theme="dark"] .icon-sun { display: none; }
-:root[data-theme="dark"] .icon-moon { display: block; }
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .icon-sun { display: none; }
-  :root:not([data-theme="light"]) .icon-moon { display: block; }
-}
 
 .site-footer {
   display: flex; justify-content: space-between; flex-wrap: wrap; gap: .5rem 1rem;
@@ -273,7 +242,7 @@ h1 em { font-style: italic; color: var(--accent); }
   padding: .2rem .75rem; cursor: pointer;
 }
 .chip:hover { color: var(--fg); }
-.chip[aria-pressed="true"] { color: var(--bg); background: var(--fg); border-color: var(--fg); }
+.chip[aria-pressed="true"] { color: var(--fg); background: var(--bg); border-color: var(--fg); }
 
 /* ------------------------------------------------------------
    Prose (long-form content)
@@ -351,28 +320,16 @@ code, pre { font-family: var(--mono); }
 .post-nav .next { text-align: right; grid-column: 2; }
 
 /* ------------------------------------------------------------
-   Syntax highlighting (Rouge) — minimal, theme-aware
+   Syntax highlighting (Rouge)
    ------------------------------------------------------------ */
-.highlight .c, .highlight .c1, .highlight .cm, .highlight .cs, .highlight .cp { color: var(--muted); font-style: italic; }
-.highlight .k, .highlight .kd, .highlight .kn, .highlight .kr, .highlight .kc, .highlight .ow { color: #a626a4; }
-.highlight .s, .highlight .s1, .highlight .s2, .highlight .sb, .highlight .sd, .highlight .si { color: #50a14f; }
-.highlight .m, .highlight .mi, .highlight .mf, .highlight .mh { color: #b76b01; }
-.highlight .nf, .highlight .fm { color: #4078f2; }
-.highlight .nc, .highlight .nb, .highlight .bp { color: #c18401; }
-.highlight .nd { color: #986801; }
-
-:root[data-theme="dark"] .highlight .k, :root[data-theme="dark"] .highlight .kd, :root[data-theme="dark"] .highlight .kn, :root[data-theme="dark"] .highlight .kr, :root[data-theme="dark"] .highlight .kc, :root[data-theme="dark"] .highlight .ow { color: #c678dd; }
-:root[data-theme="dark"] .highlight .s, :root[data-theme="dark"] .highlight .s1, :root[data-theme="dark"] .highlight .s2, :root[data-theme="dark"] .highlight .sb, :root[data-theme="dark"] .highlight .sd, :root[data-theme="dark"] .highlight .si { color: #98c379; }
-:root[data-theme="dark"] .highlight .m, :root[data-theme="dark"] .highlight .mi, :root[data-theme="dark"] .highlight .mf, :root[data-theme="dark"] .highlight .mh { color: #d19a66; }
-:root[data-theme="dark"] .highlight .nf, :root[data-theme="dark"] .highlight .fm { color: #61afef; }
-:root[data-theme="dark"] .highlight .nc, :root[data-theme="dark"] .highlight .nb, :root[data-theme="dark"] .highlight .bp, :root[data-theme="dark"] .highlight .nd { color: #e5c07b; }
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .highlight .k, :root:not([data-theme="light"]) .highlight .kd, :root:not([data-theme="light"]) .highlight .kn, :root:not([data-theme="light"]) .highlight .kr, :root:not([data-theme="light"]) .highlight .kc, :root:not([data-theme="light"]) .highlight .ow { color: #c678dd; }
-  :root:not([data-theme="light"]) .highlight .s, :root:not([data-theme="light"]) .highlight .s1, :root:not([data-theme="light"]) .highlight .s2, :root:not([data-theme="light"]) .highlight .sb, :root:not([data-theme="light"]) .highlight .sd, :root:not([data-theme="light"]) .highlight .si { color: #98c379; }
-  :root:not([data-theme="light"]) .highlight .m, :root:not([data-theme="light"]) .highlight .mi, :root:not([data-theme="light"]) .highlight .mf, :root:not([data-theme="light"]) .highlight .mh { color: #d19a66; }
-  :root:not([data-theme="light"]) .highlight .nf, :root:not([data-theme="light"]) .highlight .fm { color: #61afef; }
-  :root:not([data-theme="light"]) .highlight .nc, :root:not([data-theme="light"]) .highlight .nb, :root:not([data-theme="light"]) .highlight .bp, :root:not([data-theme="light"]) .highlight .nd { color: #e5c07b; }
+.highlight .c, .highlight .c1, .highlight .cm, .highlight .cs, .highlight .cp,
+.highlight .k, .highlight .kd, .highlight .kn, .highlight .kr, .highlight .kc, .highlight .ow,
+.highlight .s, .highlight .s1, .highlight .s2, .highlight .sb, .highlight .sd, .highlight .si,
+.highlight .m, .highlight .mi, .highlight .mf, .highlight .mh,
+.highlight .nf, .highlight .fm, .highlight .nc, .highlight .nb, .highlight .bp, .highlight .nd {
+  color: var(--fg);
 }
+.highlight .c, .highlight .c1, .highlight .cm, .highlight .cs, .highlight .cp { font-style: italic; }
 
 /* ------------------------------------------------------------
    Small screens
