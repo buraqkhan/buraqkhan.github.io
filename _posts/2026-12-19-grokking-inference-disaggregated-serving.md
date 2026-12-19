@@ -4,7 +4,8 @@ description: "Splitting prefill from decode onto dedicated GPU pools to keep TTF
 permalink: /blog/grokking-inference-disaggregated-serving/
 series: "Grokking Inference"
 part: 1
-hide_date: true
+date: 2026-08-10
+hide_date: false
 tags: [grokking-inference, llm-inference, serving]
 ---
 
