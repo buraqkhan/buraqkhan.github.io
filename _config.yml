@@ -24,10 +24,10 @@ baseurl: ""
 nav:
   - title: Blog
     url: /blog/
-  - title: Reading
-    url: /reading/
-  - title: Notes
-    url: /notes/
+  # - title: Reading
+  #   url: /reading/
+  # - title: Notes
+  #   url: /notes/
 
 # ---------------------------------------------------------------
 # Build settings

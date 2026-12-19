@@ -4,7 +4,7 @@ description: "Five ways to split a model across GPUs: data, tensor, pipeline, se
 permalink: /blog/grokking-inference-parallelism/
 series: "Grokking Inference"
 part: 2
-date: 2026-10-23
+date: 2026-09-05
 hide_date: false
 tags: [grokking-inference, llm-inference, parallelism]
 ---
