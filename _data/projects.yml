@@ -8,7 +8,7 @@
 - name: cuda-lib
   url: https://github.com/buraqkhan/cuda-lib
   stack: CUDA · C++ · GPU
-  description: Custom CUDA kernels and GPU primitives focused on model parallelization and low-latency inference.
+  description: Hand-written tiled GEMM kernels in CUDA, built from scratch and benchmarked on a GTX 1050 Ti to explore GPU kernel optimization.
 
 - name: Vision-Language Model for Object Counting
   stack: PyTorch · Hugging Face · LoRA
